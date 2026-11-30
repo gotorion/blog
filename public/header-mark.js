@@ -1,10 +1,5 @@
-<span class="header-mark" aria-hidden="true">
-  <span>Lifelong Learner</span>
-  <canvas width="420" height="88" hidden></canvas>
-</span>
-
-<script>
-  const mark = document.querySelector<HTMLElement>(".header-mark");
+{
+  const mark = document.querySelector(".header-mark");
   const canvas = mark?.querySelector("canvas");
   const label = mark?.querySelector("span");
   if (mark && canvas && label) {
@@ -26,7 +21,12 @@
         for (let y = 2; y < height; y += 3) {
           for (let x = 2; x < width; x += 3) {
             if (pixels[(y * width + x) * 4 + 3] > 90) {
-              dots.push({ x, y, dx: Math.random() * width - x, dy: Math.random() * height - y });
+              dots.push({
+                x,
+                y,
+                dx: Math.random() * width - x,
+                dy: Math.random() * height - y,
+              });
             }
           }
         }
@@ -38,30 +38,39 @@
       function start() {
         cancelAnimationFrame(frame);
         clearTimeout(timer);
-        canvas!.hidden = true;
-        label!.textContent = words[0];
+        canvas.hidden = true;
+        label.textContent = words[0];
         if (motion.matches) return;
         const begin = performance.now();
-        function draw(now: number) {
+        function draw(now) {
           const elapsed = (now - begin) / 1000;
           const phase = elapsed % 6;
           const index = Math.floor(elapsed / 6) % shapes.length;
           if (phase < 5 && (elapsed < 6 || phase >= 0.45)) {
-            label!.textContent = words[index];
-            canvas!.hidden = true;
-            timer = window.setTimeout(() => {
-              frame = requestAnimationFrame(draw);
-            }, (5 - phase) * 1000);
+            label.textContent = words[index];
+            canvas.hidden = true;
+            timer = window.setTimeout(
+              () => {
+                frame = requestAnimationFrame(draw);
+              },
+              (5 - phase) * 1000,
+            );
             return;
           }
-          canvas!.hidden = false;
-          const scatter = phase >= 5 ? (phase - 5) ** 2 : (1 - phase / 0.45) ** 2;
+          canvas.hidden = false;
+          const scatter =
+            phase >= 5 ? (phase - 5) ** 2 : (1 - phase / 0.45) ** 2;
           const dots = shapes[index];
-          ctx!.clearRect(0, 0, width, height);
-          ctx!.fillStyle = getComputedStyle(mark!).color;
-          ctx!.globalAlpha = 1 - scatter * 0.8;
+          ctx.clearRect(0, 0, width, height);
+          ctx.fillStyle = getComputedStyle(mark).color;
+          ctx.globalAlpha = 1 - scatter * 0.8;
           for (const dot of dots) {
-            ctx!.fillRect(dot.x + dot.dx * scatter, dot.y + dot.dy * scatter, 2.5, 2.5);
+            ctx.fillRect(
+              dot.x + dot.dx * scatter,
+              dot.y + dot.dy * scatter,
+              2.5,
+              2.5,
+            );
           }
           frame = requestAnimationFrame(draw);
         }
@@ -71,4 +80,4 @@
       start();
     }
   }
-</script>
+}

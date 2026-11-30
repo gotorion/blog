@@ -25,3 +25,6 @@ pnpm-debug.log*
 # editors
 .idea/
 .vscode/
+
+.next/
+public/post-media/
