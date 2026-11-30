@@ -22,3 +22,11 @@ title: 我的第一篇文章
 ```
 
 首页和其他路由在 `src/app/`，关于页正文在 `src/content/pages/about.md`，全站样式在 `src/styles/global.css`。
+
+## 中英文内容
+
+中文使用原网址，英文使用 `/en/`。英文文章写在同一文章目录的 `index.en.md`，同样只需要 `title` 和正文。语言切换优先打开对应译文，尚无译文时打开目标语言的博客列表。
+
+## Cloudflare Pages 和 Google Search Console
+
+Cloudflare Pages 的构建命令填 `npm run build`，输出目录填 `dist`。在 Search Console 添加网址前缀资源 `https://lijunhui.me/`，选择 HTML 标记验证，将标记的 content 值填到 Pages 构建环境变量 `GOOGLE_SITE_VERIFICATION`。重新构建部署后点击验证，再提交 `https://lijunhui.me/sitemap.xml`。如果选择网域资源，请使用 Google 提供的 DNS TXT 记录验证。

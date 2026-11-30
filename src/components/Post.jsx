@@ -1,22 +1,6 @@
-import { notFound } from "next/navigation";
 import path from "node:path";
-import { blogRoot, getPosts, renderMarkdown } from "../../../lib/content";
-export const dynamicParams = false;
-export function generateStaticParams() {
-  return getPosts().map(({ id: slug }) => ({ slug }));
-}
-async function lookup(params) {
-  const { slug } = await params;
-  return getPosts().find((post) => post.id === slug) ?? notFound();
-}
-export async function generateMetadata({ params }) {
-  const { id, data } = await lookup(params);
-  return {
-    title: data.title,
-    alternates: { canonical: `/blog/${id}/` },
-    openGraph: { type: "article", title: data.title },
-  };
-}
+import { blogRoot, renderMarkdown } from "../lib/content";
+import { prefix } from "../lib/site";
 function TableOfContents({ headings }) {
   return (
     <ol className="post-toc-list">
@@ -28,12 +12,12 @@ function TableOfContents({ headings }) {
     </ol>
   );
 }
-export default async function Post({ params }) {
+export default async function Post({ post, lang }) {
   const {
     id,
     content,
     data: { title },
-  } = await lookup(params);
+  } = post;
   const { html, headings: tocItems } = await renderMarkdown(
     content,
     path.join(blogRoot, id),
@@ -51,7 +35,7 @@ export default async function Post({ params }) {
         <div className="post-body">
           {showToc && (
             <details className="post-toc-mobile">
-              <summary>目录</summary>
+              <summary>{lang === "en" ? "Contents" : "目录"}</summary>
               <TableOfContents headings={tocItems} />
             </details>
           )}
@@ -60,8 +44,13 @@ export default async function Post({ params }) {
 
           {showToc && (
             <aside className="post-aside">
-              <nav className="post-toc" aria-label="文章目录">
-                <p className="post-toc-title">目录</p>
+              <nav
+                className="post-toc"
+                aria-label={lang === "en" ? "Contents" : "文章目录"}
+              >
+                <p className="post-toc-title">
+                  {lang === "en" ? "Contents" : "目录"}
+                </p>
                 <TableOfContents headings={tocItems} />
               </nav>
             </aside>
@@ -69,8 +58,8 @@ export default async function Post({ params }) {
         </div>
 
         <footer className="post-footer">
-          <a className="back-link" href={`/blog/`}>
-            ← 返回博客
+          <a className="back-link" href={prefix(lang) + "/blog/"}>
+            {lang === "en" ? "← Back to blog" : "← 返回博客"}
           </a>
         </footer>
       </article>
