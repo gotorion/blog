@@ -1,44 +1,35 @@
 "use client";
+
 import { usePathname } from "next/navigation";
-import { prefix } from "../lib/site";
-export default function NavLinks({ lang, translatedIds }) {
-  const path = usePathname();
-  const en = lang === "en";
-  const route = (en ? path.replace(/^\/en(?=\/|$)/, "") : path).replace(
-    /\/?$/,
-    "/",
-  );
-  const other = en ? "zh-CN" : "en";
-  const slug = route.match(/^\/blog\/([^/]+)\/$/)?.[1];
-  const destination = slug && !translatedIds.includes(slug) ? "/blog/" : route;
+
+const item =
+  "whitespace-nowrap rounded px-1.5 py-1.5 text-xs font-medium transition-colors hover:bg-[var(--surface)] sm:px-2 sm:text-sm";
+
+const links = [
+  ["/", "首页"],
+  ["/blog/", "博客"],
+  ["/about/", "关于"],
+];
+
+export default function NavLinks() {
+  const path = usePathname().replace(/\/?$/, "/");
   return (
-    <div className="nav-links">
-      {[
-        ["/", en ? "Home" : "首页"],
-        ["/blog/", en ? "Blog" : "博客"],
-        ["/about/", en ? "About" : "关于"],
-      ].map(([url, label]) => {
-        const active =
-          route === url || (url === "/blog/" && route.startsWith(url));
+    <div className="flex items-center gap-1">
+      {links.map(([url, label]) => {
+        const active = path === url || (url === "/blog/" && path.startsWith(url));
         return (
           <a
             key={url}
-            href={prefix(lang) + url}
-            className={active ? "is-active" : undefined}
+            href={url}
             aria-current={active ? "page" : undefined}
+            className={`${item} ${
+              active ? "bg-[var(--surface)] text-[var(--fg)]" : "text-[var(--muted)]"
+            }`}
           >
             {label}
           </a>
         );
       })}
-      <a
-        className="language-switch"
-        lang={other}
-        hrefLang={other}
-        href={prefix(other) + destination}
-      >
-        {en ? "中文" : "English"}
-      </a>
     </div>
   );
 }

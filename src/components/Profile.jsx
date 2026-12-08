@@ -1,33 +1,33 @@
+import Link from "next/link";
 import Archive from "./Archive";
-import { prefix } from "../lib/site";
-export default function Profile({ lang }) {
-  const en = lang === "en";
+
+const link = "link text-sm";
+
+export default function Profile() {
   return (
-    <div className="profile-sheet">
-      <section className="intro">
-        <p className="intro-place">{en ? "Shanghai, China" : "中国 · 上海"}</p>
-        <h1>
-          {en ? "Junhui Li" : "李俊辉"}
-          <span lang={en ? "zh-CN" : "en"}>{en ? "李俊辉" : "Junhui Li"}</span>
+    <div className="mx-auto max-w-3xl">
+      <section className="mb-14">
+        <h1 className="mb-4 text-4xl font-extrabold tracking-tight sm:text-5xl">
+          李俊辉
         </h1>
-        <p className="intro-text">
-          {en
-            ? "I’m a software engineer in Shanghai. I build independent projects and write about the tools I use, the books I read, and what I’m learning about investing."
-            : "我是一名在上海工作的软件工程师。平时做独立项目，也写下我用过的工具、读过的书，以及学习投资时的思考。"}
+        <p className="mb-6 max-w-2xl text-lg leading-relaxed text-[var(--muted)]">
+          我是一名在上海工作的软件工程师。平时做独立项目，也写下我用过的工具、读过的书，以及学习投资时的思考。
         </p>
-        <a className="intro-link" href={prefix(lang) + "/about/"}>
-          {en ? "More about me" : "更多关于我"}{" "}
-          <span aria-hidden="true">↗</span>
-        </a>
+        <Link href="/about/" className={link}>
+          更多关于我 →
+        </Link>
       </section>
-      <section className="journal">
-        <header>
-          <h2>{en ? "Recent writing" : "最近文章"}</h2>
-          <a href={prefix(lang) + "/blog/"}>
-            {en ? "All posts" : "全部文章"} <span aria-hidden="true">→</span>
-          </a>
-        </header>
-        <Archive lang={lang} limit={3} />
+
+      <section>
+        <div className="mb-6 flex items-baseline justify-between gap-4">
+          <h2 className="text-xl font-bold tracking-tight sm:text-2xl">
+            最近文章
+          </h2>
+          <Link href="/blog/" className={link}>
+            全部文章 →
+          </Link>
+        </div>
+        <Archive limit={3} />
       </section>
     </div>
   );

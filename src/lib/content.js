@@ -30,35 +30,23 @@ function publicationDay(id, filePath) {
   );
 }
 
-export function getPosts(lang = "zh-CN") {
+export function getPosts() {
   return fs
     .readdirSync(blogRoot, { withFileTypes: true })
     .filter((entry) => entry.isDirectory())
     .flatMap(({ name: id }) => {
-      const file = path.join(
-        blogRoot,
-        id,
-        lang === "en" ? "index.en.md" : "index.md",
-      );
+      const file = path.join(blogRoot, id, "index.md");
       if (!fs.existsSync(file)) return [];
-      const original = path.join(blogRoot, id, "index.md");
       const { data, content } = matter(fs.readFileSync(file, "utf8"));
       return data.title?.trim()
-        ? [{ id, data, content, day: publicationDay(id, fs.existsSync(original) ? original : file) }]
+        ? [{ id, data, content, day: publicationDay(id, file) }]
         : [];
     })
     .sort((a, b) => b.day.localeCompare(a.day) || a.id.localeCompare(b.id));
 }
 
-export function getAbout(lang = "zh-CN") {
-  return matter(
-    fs.readFileSync(
-      lang === "en"
-        ? "src/content/pages/about.en.md"
-        : "src/content/pages/about.md",
-      "utf8",
-    ),
-  );
+export function getAbout() {
+  return matter(fs.readFileSync("src/content/pages/about.md", "utf8"));
 }
 
 export async function renderMarkdown(content, directory) {

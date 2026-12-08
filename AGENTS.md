@@ -2,7 +2,7 @@
 
 ## 项目
 
-李俊辉（lijunhui.me）：中文个人站点。Astro 7 + Markdown 内容集合，无 UI/CSS 框架，原生 CSS，部署于 Cloudflare Pages。首页有一处 three.js 的点阵点缀。
+李俊辉（lijunhui.me）：中文个人站点。Next.js App Router（静态导出）+ React + Markdown + Tailwind CSS v4，部署于 Cloudflare Pages。视觉沿用 Tailwind Next.js Starter Blog 模板：顶栏、列表、居中的文章排版、深浅色主题。
 
 ## 命令
 
@@ -17,48 +17,64 @@
 ## 结构
 
 ```
+next.config.mjs          output: "export"、distDir: "dist"、trailingSlash
+postcss.config.mjs       @tailwindcss/postcss
 src/
-  content.config.ts      blog / pages 集合 schema
-  content/blog/<slug>/index.md  文章；文件夹名即 URL slug，图片放同目录
-  content/pages/*.md     单页正文（关于等）；文件名即条目 ID
-  components/            HeroModel.astro（首页 three.js 点阵标签，程序化生成，无模型文件）、TableOfContents.astro（文章页目录）
-  layouts/               BaseLayout（全站外壳、导航、社交链接）、BlogPostLayout（文章页）
-  pages/                 index.astro（个人主页）、blog/index.astro（博客列表）、blog/[...slug].astro（文章页）
-  styles/global.css      全部样式与设计令牌
+  app/                   路由：首页、blog、blog/[slug]、about
+  app/global-not-found   全站 404
+  app/sitemap.js         全站路由的 sitemap
+  content/blog/<slug>/index.md      文章；文件夹名即 URL slug，图片放同目录
+  content/pages/about.md            关于页正文
+  components/            Shell（外壳、顶栏、页脚）、NavLinks、PostLayout + Post（文章页）、ReadingProgress、Card + Archive（列表）、Profile（首页）、ThemeProvider + ThemeSwitch（深浅色）
+  lib/content.js         Markdown 读取、frontmatter 解析、图片压缩、标题锚点
+  lib/site.js            site / pageMetadata
+  styles/global.css      Tailwind 入口、主题变量、typography 覆盖
 ```
 
 ## 内容规范
 
-- 每篇文章是独立文件夹：`src/content/blog/<slug>/index.md`。frontmatter 只写 `title`，其后为 Markdown 正文。文件夹名用小写英文短横线（如 `why-i-started-blogging-again/`）；重命名会改变 URL 并留下旧链接失效。
+- 每篇文章是独立文件夹：`src/content/blog/<slug>/index.md`。frontmatter 只写 `title`（可选 `summary` 作列表摘要），其后为 Markdown 正文。文件夹名用小写英文短横线（如 `why-i-started-blogging-again/`）；重命名会改变 URL 并留下旧链接失效。
 - 文章图片直接放进该文章的文件夹，正文用相对路径引用（`![说明](./figure.png)`），构建时自动压缩为 webp。不把图片放 `public/`。
 - 没有标题的文章不进入首页与构建。
 - 正文用中文，标题简洁。
 
 ## 代码规范
 
-- Astro 组件 + 原生 CSS；不引入 UI 框架、CSS 框架。客户端脚本仅两处：`src/components/HeroModel.astro`（three.js）和 `BaseLayout.astro` 里的 favicon 逐帧动画，其余保持零客户端脚本。
-- 组件用 frontmatter TypeScript，props 定义 `interface Props`；遵循 `astro/tsconfigs/strict`。
-- 样式集中在 `global.css`；颜色、字体、宽度一律用 `:root` 变量，不写死色值。three.js 里的颜色从 CSS 变量读取，不重复写色值。
-- 站内链接与静态资源带 base 前缀：`const base = import.meta.env.BASE_URL.replace(/\/$/, "")`，再用 `${base}/path/`。
-- 界面语言为中文（`<html lang="zh-CN">`）；日期用 `zh-CN`、`timeZone: "UTC"` 格式化。
-- 设计基调：暖纸色背景、深蓝强调色、系统无衬线正文、克制排版；动效只保留首页 3D 的缓慢自转，必须尊重 `prefers-reduced-motion`。
-- 响应式断点：1040px（文章目录从右侧栏收回折叠）/ 880px / 480px / 360px。
+- 布局用 Tailwind 工具类写在组件里；`global.css` 只放 Tailwind 入口、主题变量和 typography 覆盖，不写组件样式。
+- 颜色一律用 `global.css` 里的 `--bg` / `--fg` / `--muted` / `--line` / `--surface` / `--accent` 变量（深浅两套），不写死色值。
+- 需要客户端的组件加 `"use client"`：目前只有 `NavLinks`（当前路由高亮）、`ThemeSwitch`、`ThemeProvider`、`ReadingProgress`。
+- 站内链接直接写根路径（如 `/blog/`），不需要语言前缀。
+- 界面语言为中文（`<html lang="zh-CN">`）。
+- 正文排版走 `@tailwindcss/typography` 的 `.prose`，覆盖通过 `--tw-prose-*` 变量做。
+- 深浅色由 `next-themes` 切换 `.dark` 类，`@custom-variant dark` 已注册。
+- 动效只保留淡入、悬浮变色和阅读进度条，必须尊重 `prefers-reduced-motion`。
+- 响应式断点沿用 Tailwind 的 sm / md 前缀，窄屏优先。
 
 ## 改哪里
 
-- 导航、站点名、社交链接与图标：`src/layouts/BaseLayout.astro`（图标来自 `simple-icons`）。
-- 个人主页文案：`src/pages/index.astro`。
-- 首页 3D 点缀：`src/components/HeroModel.astro`（曲面形状、配色、动画）；尺寸与遮罩在 `global.css` 的 `.hero-model`。
-- 博客列表：`src/pages/blog/index.astro`。
-- 文章页结构：`src/layouts/BlogPostLayout.astro`；目录与阅读进度条也在其中（目录条目来自 `TableOfContents.astro`，布局与样式在 `global.css` 的 `.post-body`、`.reading-progress`）。
-- 站点地址：`astro.config.mjs`。
+- 顶栏、站点名、社交链接与图标、页脚：`src/components/Shell.jsx`（图标来自 `simple-icons`）。
+- 个人主页文案：`src/components/Profile.jsx`。
+- 博客列表与卡片：`src/components/Archive.jsx`、`src/components/Card.jsx`。
+- 文章页结构与目录：`src/components/PostLayout.jsx`；阅读进度条在 `ReadingProgress.jsx`。
+- 主题色与排版令牌：`src/styles/global.css`。
+- 站点地址：`src/lib/site.js`；导出配置：`next.config.mjs`。
 
 ## 禁止
 
-- 不提交 `dist/`、`.astro/`、`.wrangler/`、`.taste-skill/`、`node_modules/`。
-- 使用系统字体，中文正文、界面和代码的字体栈集中在 `global.css`。
+- 不提交 `dist/`、`.next/`、`.wrangler/`、`.taste-skill/`、`node_modules/`。
+- 使用系统字体，中文正文、界面和代码的字体栈在 `global.css` 的 `@theme` 里。
 - 不把生成产物当作源码编辑。
 
 ## 部署
 
 `npm run build` 输出 `dist/`，由 Cloudflare Pages 托管：<https://lijunhui.me/>。
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->

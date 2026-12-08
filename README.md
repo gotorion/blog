@@ -1,6 +1,6 @@
 # 李俊辉的个人网站
 
-使用 Next.js App Router、React 和原生 CSS，在构建时将 Markdown 导出为静态页面。Cloudflare Pages 使用 `npm run build`，发布目录为 `dist/`。
+使用 Next.js App Router、React、Tailwind CSS 和 Markdown，在构建时导出静态页面，全站中文。视觉沿用 Tailwind Next.js Starter Blog 模板，支持深浅色主题。Cloudflare Pages 使用 `npm run build`，发布目录为 `dist/`。
 
 ## 本地开发
 
@@ -21,11 +21,7 @@ title: 我的第一篇文章
 正文从这里开始。
 ```
 
-首页和其他路由在 `src/app/`，关于页正文在 `src/content/pages/about.md`，全站样式在 `src/styles/global.css`。
-
-## 中英文内容
-
-中文使用原网址，英文使用 `/en/`。英文文章写在同一文章目录的 `index.en.md`，同样只需要 `title` 和正文。语言切换优先打开对应译文，尚无译文时打开目标语言的博客列表。
+路由在 `src/app/`，组件在 `src/components/`，关于页正文在 `src/content/pages/about.md`，主题变量与排版在 `src/styles/global.css`。
 
 ## Cloudflare Pages 和 Google Search Console
 

@@ -1,16 +1,12 @@
+import Card from "./Card";
 import { getPosts } from "../lib/content";
-import { prefix } from "../lib/site";
-export default function Archive({ lang, limit }) {
-  const posts = getPosts(lang);
+
+export default function Archive({ limit }) {
+  const posts = getPosts();
   return (
-    <ul className="archive-list">
+    <ul className="divide-y divide-[var(--line)]">
       {posts.slice(0, limit ?? posts.length).map((post) => (
-        <li key={post.id}>
-          <time dateTime={post.day}>{post.day}</time>
-          <a href={prefix(lang) + "/blog/" + post.id + "/"}>
-            {post.data.title}
-          </a>
-        </li>
+        <Card key={post.id} post={post} />
       ))}
     </ul>
   );
