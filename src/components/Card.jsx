@@ -2,23 +2,26 @@ import Link from "next/link";
 
 export default function Card({ post }) {
   return (
-    <li className="py-6 first:pt-0">
-      <article className="space-y-2">
-        <dl className="text-sm text-[var(--muted)]">
-          <dt className="sr-only">发布日期</dt>
-          <dd>
-            <time dateTime={post.day}>{post.day}</time>
-          </dd>
-        </dl>
-        <h2 className="text-xl font-bold leading-snug tracking-tight sm:text-2xl">
-          <Link href={"/blog/" + post.id + "/"} className="hover:underline underline-offset-4">
+    <li>
+      <Link
+        href={"/blog/" + post.id + "/"}
+        className="group block rounded-xl px-3 py-3.5 -mx-3 hover:bg-surface"
+      >
+        <div className="flex items-baseline justify-between gap-4">
+          <h2 className="font-serif text-lg leading-snug tracking-tight text-fg group-hover:text-accent">
             {post.data.title}
-          </Link>
-        </h2>
+          </h2>
+          <time
+            dateTime={post.day}
+            className="shrink-0 font-mono text-[11px] tracking-wide text-muted"
+          >
+            {post.day}
+          </time>
+        </div>
         {post.data.summary && (
-          <p className="text-[var(--muted)]">{post.data.summary}</p>
+          <p className="mt-1 text-sm text-muted">{post.data.summary}</p>
         )}
-      </article>
+      </Link>
     </li>
   );
 }

@@ -15,9 +15,7 @@ export default async function Post({ post }) {
   return (
     <>
       <ReadingProgress />
-      <PostLayout frontmatter={{ title, day, headings }}>
-        <div className="prose" dangerouslySetInnerHTML={{ __html: html }} />
-      </PostLayout>
+      <PostLayout frontmatter={{ title, day, headings, html }} />
     </>
   );
 }

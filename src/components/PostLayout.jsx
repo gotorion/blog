@@ -1,71 +1,45 @@
 import Link from "next/link";
 
 export default function PostLayout({ children, frontmatter }) {
-  const hasToc = frontmatter.headings.length > 1;
   return (
-    <article className="mx-auto max-w-3xl">
-      <header className="mb-10">
-        <dl className="mb-6 space-y-1 text-sm text-[var(--muted)]">
-          <div className="flex gap-4">
-            <dt className="w-16 shrink-0">日期</dt>
-            <dd>
-              <time dateTime={frontmatter.day}>{frontmatter.day}</time>
-            </dd>
-          </div>
-          <div className="flex gap-4">
-            <dt className="w-16 shrink-0">作者</dt>
-            <dd>李俊辉</dd>
-          </div>
-        </dl>
-        <h1 className="text-3xl font-extrabold leading-tight tracking-tight text-[var(--fg)] sm:text-4xl md:text-5xl">
+    <article>
+      <header className="mb-9">
+        <p className="mb-4 font-mono text-[11px] tracking-widest text-muted uppercase">
+          <time dateTime={frontmatter.day}>{frontmatter.day}</time>
+          <span className="mx-2" aria-hidden="true">·</span>
+          李俊辉
+        </p>
+        <h1 className="text-3xl leading-tight tracking-tight sm:text-4xl">
           {frontmatter.title}
         </h1>
-      </header>
-
-      {hasToc && (
-        <details className="mb-8 rounded-lg border border-[var(--line)] px-4 py-3 md:hidden">
-          <summary className="cursor-pointer text-sm font-semibold">目录</summary>
-          <ol className="mt-3 space-y-2 border-l border-[var(--line)] pl-3 text-sm text-[var(--muted)]">
-            {frontmatter.headings.map((h) => (
-              <li key={h.slug} className={h.depth === 3 ? "pl-3" : undefined}>
-                <a href={`#${h.slug}`}>{h.text}</a>
-              </li>
-            ))}
-          </ol>
-        </details>
-      )}
-
-      <div
-        className={`grid grid-cols-1 gap-10 md:items-start ${
-          hasToc ? "md:grid-cols-[minmax(0,1fr)_180px]" : ""
-        }`}
-      >
-        <div>{children}</div>
-
-        {hasToc && (
-          <nav
-            className="sticky top-24 hidden max-h-[calc(100vh-8rem)] overflow-y-auto text-sm md:block"
-            aria-label="文章目录"
-          >
-            <p className="mb-3 font-semibold text-[var(--fg)]">目录</p>
-            <ol className="space-y-2 border-l border-[var(--line)] pl-3 text-[var(--muted)]">
+        {frontmatter.headings.length > 1 && (
+          <details className="group mt-6 rounded-xl border border-line bg-surface px-4 py-2.5 text-sm md:hidden">
+            <summary className="cursor-pointer list-none font-medium">
+              <span className="flex items-center justify-between gap-4">
+                目录
+                <span className="text-muted transition-transform group-open:rotate-180" aria-hidden="true">
+                  ⌄
+                </span>
+              </span>
+            </summary>
+            <ol className="mt-2 flex flex-col gap-1.5 pb-2 text-muted">
               {frontmatter.headings.map((h) => (
-                <li key={h.slug} className={h.depth === 3 ? "pl-3" : undefined}>
-                  <a href={`#${h.slug}`} className="hover:text-[var(--fg)]">
-                    {h.text}
-                  </a>
+                <li key={h.slug} className={h.depth === 3 ? "pl-4" : undefined}>
+                  <a href={`#${h.slug}`}>{h.text}</a>
                 </li>
               ))}
             </ol>
-          </nav>
+          </details>
         )}
-      </div>
+      </header>
 
-      <footer className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--line)] pt-6">
-        <Link href="/blog/" className="link text-sm">
+      <div className="prose" dangerouslySetInnerHTML={{ __html: frontmatter.html }} />
+
+      <footer className="mt-14 flex items-center justify-between gap-4 border-t border-line pt-6 text-sm">
+        <Link href="/blog/" className="link">
           ← 返回博客
         </Link>
-        <a href="#top" className="text-sm text-[var(--muted)] hover:text-[var(--fg)]">
+        <a href="#top" className="text-muted hover:text-fg">
           回到顶部 ↑
         </a>
       </footer>

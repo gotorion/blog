@@ -32,7 +32,7 @@ export default function ReadingProgress() {
       ref={bar}
       id="top"
       aria-hidden="true"
-      className="fixed inset-x-0 top-0 z-50 h-0.5 origin-left bg-[var(--accent)]"
+      className="fixed inset-x-0 top-0 z-50 h-0.5 origin-left bg-accent"
       style={{ transform: "scaleX(0)" }}
     />
   );

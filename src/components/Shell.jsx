@@ -19,32 +19,25 @@ const navSocials = [
   },
 ];
 
-export default function Shell({ children }) {
+export default function Shell({ children, fonts }) {
   return (
-    <html lang="zh-CN" suppressHydrationWarning>
+    <html lang="zh-CN" className={fonts} suppressHydrationWarning>
       <body>
         <ThemeProvider>
           <div className="flex min-h-screen flex-col">
-            <header className="sticky top-0 z-40 border-b border-[var(--line)] bg-[var(--bg)]/85 backdrop-blur">
-              <div className="mx-auto flex h-16 max-w-4xl items-center justify-between gap-3 px-4 sm:px-6">
+            <header className="sticky top-0 z-40 border-b border-line bg-bg/85 backdrop-blur-md">
+              <div className="mx-auto flex h-14 max-w-3xl items-center justify-between gap-3 px-4 sm:px-6">
                 <a
                   href="/"
                   aria-label="李俊辉的首页"
-                  className="whitespace-nowrap text-base font-semibold tracking-tight hover:opacity-80 sm:text-lg"
+                  className="whitespace-nowrap font-serif text-lg tracking-tight hover:opacity-70"
                 >
                   李俊辉
                 </a>
-                <nav
-                  className="flex min-w-0 items-center gap-1 sm:gap-2"
-                  aria-label="主导航"
-                >
+                <nav className="flex min-w-0 items-center gap-1" aria-label="主导航">
                   <NavLinks />
-                  <span className="mx-1 hidden h-4 w-px bg-[var(--line)] sm:block" aria-hidden="true"></span>
-                  <div
-                    className="hidden items-center gap-2 sm:flex"
-                    role="group"
-                    aria-label="社交媒体"
-                  >
+                  <span className="mx-2 hidden h-4 w-px bg-line sm:block" aria-hidden="true"></span>
+                  <div className="hidden items-center gap-1 sm:flex" role="group" aria-label="社交媒体">
                     {navSocials.map((social) => (
                       <a
                         key={social.href}
@@ -53,7 +46,7 @@ export default function Shell({ children }) {
                         rel="me noopener noreferrer"
                         aria-label={social.label}
                         title={social.label}
-                        className="text-[var(--muted)] transition-colors hover:text-[var(--fg)]"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-muted hover:bg-surface hover:text-fg"
                       >
                         <svg viewBox="0 0 24 24" aria-hidden="true" className="h-4 w-4" fill="currentColor">
                           <path d={social.path}></path>
@@ -66,16 +59,16 @@ export default function Shell({ children }) {
               </div>
             </header>
 
-            <main className="mx-auto w-full max-w-4xl flex-1 px-4 pt-10 pb-16 sm:px-6">
+            <main className="mx-auto w-full max-w-3xl flex-1 px-4 pt-12 pb-20 sm:px-6">
               {children}
             </main>
 
-            <footer className="border-t border-[var(--line)] py-8 text-sm text-[var(--muted)]">
-              <div className="mx-auto flex max-w-4xl flex-col items-center justify-between gap-4 px-4 sm:flex-row sm:px-6">
-                <a href="/" className="hover:text-[var(--fg)]">
+            <footer className="border-t border-line py-8 text-sm text-muted">
+              <div className="mx-auto flex max-w-3xl flex-col items-center justify-between gap-3 px-4 sm:flex-row sm:px-6">
+                <p className="m-0">
                   © {new Date().getFullYear()} 李俊辉
-                </a>
-                <div className="flex items-center gap-4">
+                </p>
+                <div className="flex items-center gap-1">
                   {navSocials.map((social) => (
                     <a
                       key={social.href}
@@ -83,7 +76,7 @@ export default function Shell({ children }) {
                       target="_blank"
                       rel="me noopener noreferrer"
                       aria-label={social.label}
-                      className="hover:text-[var(--fg)]"
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-lg hover:bg-surface hover:text-fg"
                     >
                       <svg viewBox="0 0 24 24" aria-hidden="true" className="h-4 w-4" fill="currentColor">
                         <path d={social.path}></path>

@@ -3,7 +3,7 @@
 import { usePathname } from "next/navigation";
 
 const item =
-  "whitespace-nowrap rounded px-1.5 py-1.5 text-xs font-medium transition-colors hover:bg-[var(--surface)] sm:px-2 sm:text-sm";
+  "whitespace-nowrap rounded-lg px-2.5 py-1.5 text-sm transition-colors hover:bg-surface";
 
 const links = [
   ["/", "首页"],
@@ -14,7 +14,7 @@ const links = [
 export default function NavLinks() {
   const path = usePathname().replace(/\/?$/, "/");
   return (
-    <div className="flex items-center gap-1">
+    <div className="flex items-center gap-0.5">
       {links.map(([url, label]) => {
         const active = path === url || (url === "/blog/" && path.startsWith(url));
         return (
@@ -22,9 +22,7 @@ export default function NavLinks() {
             key={url}
             href={url}
             aria-current={active ? "page" : undefined}
-            className={`${item} ${
-              active ? "bg-[var(--surface)] text-[var(--fg)]" : "text-[var(--muted)]"
-            }`}
+            className={`${item} ${active ? "bg-surface text-fg" : "text-muted"}`}
           >
             {label}
           </a>
