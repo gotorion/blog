@@ -1,7 +1,6 @@
 import NavLinks from "./NavLinks";
 import ThemeSwitch from "./ThemeSwitch";
 import ThemeProvider from "./ThemeProvider";
-import Script from "next/script";
 import { siGithub, siX } from "simple-icons";
 
 const socialLinks = {
@@ -95,7 +94,6 @@ export default function Shell({ children }) {
               </div>
             </footer>
           </div>
-          <Script src="/favicon-animation.js" />
         </ThemeProvider>
       </body>
     </html>
