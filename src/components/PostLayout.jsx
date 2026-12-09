@@ -17,7 +17,7 @@ export default function PostLayout({ children, frontmatter }) {
             <summary className="cursor-pointer list-none font-medium">
               <span className="flex items-center justify-between gap-4">
                 目录
-                <span className="text-muted transition-transform group-open:rotate-180" aria-hidden="true">
+                <span className="text-muted motion-safe:transition-transform group-open:rotate-180" aria-hidden="true">
                   ⌄
                 </span>
               </span>
@@ -33,10 +33,10 @@ export default function PostLayout({ children, frontmatter }) {
         )}
       </header>
 
-      <div className="prose" dangerouslySetInnerHTML={{ __html: frontmatter.html }} />
+      <div className="prose max-w-none dark:prose-invert prose-headings:scroll-mt-20" dangerouslySetInnerHTML={{ __html: frontmatter.html }} />
 
       <footer className="mt-14 flex items-center justify-between gap-4 border-t border-line pt-6 text-sm">
-        <Link href="/blog/" className="link">
+        <Link href="/blog/" className="text-accent underline underline-offset-4">
           ← 返回博客
         </Link>
         <a href="#top" className="text-muted hover:text-fg">

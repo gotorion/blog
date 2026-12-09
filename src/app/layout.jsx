@@ -1,6 +1,5 @@
 import "../styles/global.css";
 import Shell from "../components/Shell";
-import { sans, serif, mono } from "../lib/fonts";
 
 export const metadata = {
   metadataBase: new URL("https://lijunhui.me"),
@@ -14,9 +13,5 @@ export const metadata = {
 };
 
 export default function Layout({ children }) {
-  return (
-    <Shell fonts={`${sans.variable} ${serif.variable} ${mono.variable}`}>
-      {children}
-    </Shell>
-  );
+  return <Shell>{children}</Shell>;
 }

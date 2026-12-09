@@ -19,18 +19,18 @@ const navSocials = [
   },
 ];
 
-export default function Shell({ children, fonts }) {
+export default function Shell({ children }) {
   return (
-    <html lang="zh-CN" className={fonts} suppressHydrationWarning>
-      <body>
+    <html lang="zh-CN" suppressHydrationWarning>
+      <body className="bg-bg text-fg">
         <ThemeProvider>
           <div className="flex min-h-screen flex-col">
-            <header className="sticky top-0 z-40 border-b border-line bg-bg/85 backdrop-blur-md">
+            <header className="sticky top-0 z-40 border-b border-line bg-bg">
               <div className="mx-auto flex h-14 max-w-3xl items-center justify-between gap-3 px-4 sm:px-6">
                 <a
                   href="/"
                   aria-label="李俊辉的首页"
-                  className="whitespace-nowrap font-serif text-lg tracking-tight hover:opacity-70"
+                  className="whitespace-nowrap font-semibold text-lg tracking-tight hover:opacity-70"
                 >
                   李俊辉
                 </a>

@@ -14,7 +14,7 @@ export default async function About() {
     <article>
       <h1 className="mb-8 text-3xl tracking-tight sm:text-4xl">{entry.data.title}</h1>
       <div
-        className="prose"
+        className="prose max-w-none dark:prose-invert prose-headings:scroll-mt-20"
         dangerouslySetInnerHTML={{ __html: (await renderMarkdown(entry.content)).html }}
       />
     </article>

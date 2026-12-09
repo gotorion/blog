@@ -3,7 +3,7 @@
 import { usePathname } from "next/navigation";
 
 const item =
-  "whitespace-nowrap rounded-lg px-2.5 py-1.5 text-sm transition-colors hover:bg-surface";
+  "whitespace-nowrap rounded-lg px-2.5 py-1.5 text-sm motion-safe:transition-colors hover:bg-surface";
 
 const links = [
   ["/", "首页"],

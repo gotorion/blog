@@ -3,201 +3,29 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-@theme {
-  --font-sans: var(--font-sans-latin), ui-sans-serif, system-ui, "PingFang SC",
-    "Microsoft YaHei", "Noto Sans SC", sans-serif;
-  --font-serif: var(--font-serif-latin), "Noto Serif SC", "Songti SC", serif;
-  --font-mono: var(--font-mono-latin), ui-monospace, "SFMono-Regular", Menlo,
-    Consolas, monospace;
-
+@theme inline {
   --color-bg: var(--bg);
   --color-fg: var(--fg);
   --color-muted: var(--muted);
   --color-line: var(--line);
   --color-surface: var(--surface);
   --color-accent: var(--accent);
-  --color-link: var(--link);
 }
 
 :root {
-  --bg: #faf9f5;
-  --fg: #1f1e1d;
-  --muted: #6b6862;
-  --line: #e4e0d5;
-  --surface: #f0eee6;
-  --accent: #c96442;
-  --link: #b5542f;
-  --accent-soft: #f3e3da;
+  --bg: var(--color-white);
+  --fg: var(--color-gray-900);
+  --muted: var(--color-gray-600);
+  --line: var(--color-gray-200);
+  --surface: var(--color-gray-100);
+  --accent: var(--color-blue-700);
 }
 
 .dark {
-  --bg: #26251f;
-  --fg: #f0eee4;
-  --muted: #a6a299;
-  --line: #3b3a33;
-  --surface: #302f28;
-  --accent: #e08a68;
-  --link: #e08a68;
-  --accent-soft: #42322b;
-}
-
-html {
-  scroll-behavior: smooth;
-  background: var(--bg);
-  color: var(--fg);
-}
-
-body {
-  min-height: 100vh;
-  background: var(--bg);
-  color: var(--fg);
-  font-family: var(--font-sans);
-  font-size: 16px;
-  line-height: 1.65;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  transition: background-color 200ms ease, color 200ms ease;
-}
-
-h1,
-h2,
-h3,
-h4 {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  letter-spacing: -0.015em;
-  text-wrap: balance;
-}
-
-::selection {
-  background: var(--accent-soft);
-  color: var(--fg);
-}
-
-a {
-  transition: color 150ms ease, background-color 150ms ease;
-}
-
-.link {
-  color: var(--link);
-  text-underline-offset: 3px;
-}
-
-.link:hover {
-  text-decoration: underline;
-}
-
-/* 正文排版 */
-.prose {
-  --tw-prose-body: var(--fg);
-  --tw-prose-headings: var(--fg);
-  --tw-prose-links: var(--link);
-  --tw-prose-bold: var(--fg);
-  --tw-prose-counters: var(--muted);
-  --tw-prose-bullets: var(--muted);
-  --tw-prose-hr: var(--line);
-  --tw-prose-quotes: var(--fg);
-  --tw-prose-quote-borders: var(--line);
-  --tw-prose-captions: var(--muted);
-  --tw-prose-code: var(--fg);
-  --tw-prose-pre-code: #ece9e0;
-  --tw-prose-pre-bg: #1f1e1d;
-  --tw-prose-th-borders: var(--line);
-  --tw-prose-td-borders: var(--line);
-  --tw-prose-invert-body: var(--fg);
-  --tw-prose-invert-headings: var(--fg);
-  --tw-prose-invert-links: var(--link);
-  --tw-prose-invert-bold: var(--fg);
-  --tw-prose-invert-counters: var(--muted);
-  --tw-prose-invert-bullets: var(--muted);
-  --tw-prose-invert-hr: var(--line);
-  --tw-prose-invert-quotes: var(--fg);
-  --tw-prose-invert-quote-borders: var(--line);
-  --tw-prose-invert-pre-code: #e6e2d8;
-  --tw-prose-invert-pre-bg: #1c1b18;
-  --tw-prose-invert-th-borders: var(--line);
-  --tw-prose-invert-td-borders: var(--line);
-  max-width: none;
-  font-family: var(--font-sans);
-  font-size: 17px;
-  line-height: 1.85;
-}
-
-.prose :where(h2, h3, h4) {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  scroll-margin-top: 5rem;
-}
-
-.prose :where(h2) {
-  margin-top: 2.2em;
-  font-size: 1.65em;
-  line-height: 1.35;
-}
-
-.prose :where(h3) {
-  margin-top: 1.9em;
-  font-size: 1.3em;
-  line-height: 1.4;
-}
-
-.prose :where(a) {
-  text-underline-offset: 3px;
-}
-
-.prose :where(a):hover {
-  text-decoration: underline;
-}
-
-.prose :where(blockquote) {
-  border-left-width: 2px;
-  font-style: normal;
-  font-family: var(--font-serif);
-  font-size: 1.05em;
-}
-
-.prose :where(strong) {
-  font-weight: 600;
-}
-
-.prose :where(code):not(:where(pre code)) {
-  border-radius: 0.3rem;
-  background: var(--surface);
-  padding: 0.15em 0.4em;
-  font-size: 0.86em;
-  font-weight: 400;
-}
-
-.prose :where(code):not(:where(pre code))::before,
-.prose :where(code):not(:where(pre code))::after {
-  content: "";
-}
-
-.prose :where(pre) {
-  border-radius: 0.75rem;
-  border: 1px solid var(--line);
-  background: #1f1e1d;
-}
-
-.dark .prose :where(pre) {
-  border-color: #35342d;
-}
-
-.prose :where(pre code) {
-  font-family: var(--font-mono);
-  font-size: 0.82em;
-}
-
-.prose :where(img) {
-  border-radius: 0.75rem;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  a,
-  body {
-    transition: none;
-  }
+  --bg: var(--color-gray-950);
+  --fg: var(--color-gray-100);
+  --muted: var(--color-gray-400);
+  --line: var(--color-gray-800);
+  --surface: var(--color-gray-800);
+  --accent: var(--color-blue-400);
 }

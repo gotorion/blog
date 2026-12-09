@@ -25,7 +25,7 @@ src/
   app/sitemap.js         全站路由的 sitemap
   content/blog/<slug>/index.md      文章；文件夹名即 URL slug，图片放同目录
   content/pages/about.md            关于页正文
-  components/            Shell（外壳、顶栏、页脚）、NavLinks、PostLayout + Post（文章页）、ReadingProgress、Card + Archive（列表）、Profile（首页）、ThemeProvider + ThemeSwitch（深浅色）
+  components/            Shell（外壳、顶栏、页脚）、NavLinks、PostLayout + Post（文章页）、ReadingProgress、Card + Archive（列表）、ThemeProvider + ThemeSwitch（深浅色）
   lib/content.js         Markdown 读取、frontmatter 解析、图片压缩、标题锚点
   lib/site.js            site / pageMetadata
   styles/global.css      Tailwind 入口、主题变量、typography 覆盖
@@ -53,7 +53,7 @@ src/
 ## 改哪里
 
 - 顶栏、站点名、社交链接与图标、页脚：`src/components/Shell.jsx`（图标来自 `simple-icons`）。
-- 个人主页文案：`src/components/Profile.jsx`。
+- 首页最近文章：`src/app/page.jsx`。
 - 博客列表与卡片：`src/components/Archive.jsx`、`src/components/Card.jsx`。
 - 文章页结构与目录：`src/components/PostLayout.jsx`；阅读进度条在 `ReadingProgress.jsx`。
 - 主题色与排版令牌：`src/styles/global.css`。
