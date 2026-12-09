@@ -8,7 +8,6 @@ const item =
 const links = [
   ["/", "首页"],
   ["/blog/", "博客"],
-  ["/about/", "关于"],
 ];
 
 export default function NavLinks() {

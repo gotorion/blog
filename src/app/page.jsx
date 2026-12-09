@@ -1,19 +1,22 @@
-import Link from "next/link";
-import Archive from "../components/Archive";
+import { getAbout, renderMarkdown } from "../lib/content";
 import { pageMetadata } from "../lib/site";
 
-export const metadata = pageMetadata("/", "李俊辉", "李俊辉的最新文章。");
+const entry = getAbout();
 
-export default function Home() {
+export const metadata = pageMetadata(
+  "/",
+  "李俊辉",
+  entry.data.description,
+);
+
+export default async function Home() {
   return (
-    <>
-      <div className="mb-4 flex items-baseline justify-between gap-4 border-b border-line pb-2">
-        <h1 className="text-3xl tracking-tight">最近文章</h1>
-        <Link href="/blog/" className="text-sm text-accent underline underline-offset-4">
-          全部文章 →
-        </Link>
-      </div>
-      <Archive limit={3} />
-    </>
+    <article>
+      <h1 className="mb-8 text-3xl tracking-tight sm:text-4xl">{entry.data.title}</h1>
+      <div
+        className="prose max-w-none dark:prose-invert prose-headings:scroll-mt-20"
+        dangerouslySetInnerHTML={{ __html: (await renderMarkdown(entry.content)).html }}
+      />
+    </article>
   );
 }
