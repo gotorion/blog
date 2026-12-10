@@ -62,8 +62,8 @@ export function getTags(posts) {
   return [...counts].sort(([a], [b]) => a.localeCompare(b, "zh-CN"));
 }
 
-export function getAbout() {
-  return matter(fs.readFileSync("src/content/pages/about.md", "utf8"));
+export function getHome() {
+  return matter(fs.readFileSync("src/content/pages/home.md", "utf8"));
 }
 
 export async function renderMarkdown(content, directory) {

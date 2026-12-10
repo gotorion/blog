@@ -20,11 +20,11 @@
 next.config.mjs          output: "export"、distDir: "dist"、trailingSlash
 postcss.config.mjs       @tailwindcss/postcss
 src/
-  app/                   路由：首页、blog、blog/[slug]、about
+  app/                   路由：首页、blog、blog/[slug]、tags/[tag]
   app/global-not-found   全站 404
   app/sitemap.js         全站路由的 sitemap
   content/blog/<slug>/index.md      文章；文件夹名即 URL slug，图片放同目录
-  content/pages/about.md            关于页正文
+  content/pages/home.md             首页正文
   components/            Shell（外壳、顶栏、页脚）、NavLinks、PostLayout + Post（文章页）、ReadingProgress、Card + Archive（列表）、ThemeProvider + ThemeSwitch（深浅色）
   lib/content.js         Markdown 读取、frontmatter 解析、图片压缩、标题锚点
   lib/site.js            site / pageMetadata
