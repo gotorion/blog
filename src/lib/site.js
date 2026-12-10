@@ -1,4 +1,5 @@
 export const site = "https://lijunhui.me";
+export const rssPath = "/rss.xml";
 
 export function tagUrl(tag) {
   return "/tags/" + encodeURIComponent(tag) + "/";
@@ -9,7 +10,10 @@ export function pageMetadata(route, title, description) {
   return {
     title,
     description,
-    alternates: { canonical: url },
+    alternates: {
+      canonical: url,
+      types: { "application/rss+xml": rssPath },
+    },
     openGraph: {
       title,
       description,

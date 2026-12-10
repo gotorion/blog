@@ -1,7 +1,8 @@
 import NavLinks from "./NavLinks";
 import ThemeSwitch from "./ThemeSwitch";
 import ThemeProvider from "./ThemeProvider";
-import { siGithub, siX } from "simple-icons";
+import { siGithub, siRss, siX } from "simple-icons";
+import { rssPath } from "../lib/site";
 
 const socialLinks = {
   github: "https://github.com/gotorion",
@@ -54,6 +55,16 @@ export default function Shell({ children }) {
                       </a>
                     ))}
                   </div>
+                  <a
+                    href={rssPath}
+                    aria-label="RSS 订阅"
+                    title="RSS 订阅"
+                    className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-muted hover:bg-surface hover:text-fg focus-visible:outline-2 focus-visible:outline-accent"
+                  >
+                    <svg viewBox="0 0 24 24" aria-hidden="true" className="h-4 w-4" fill="currentColor">
+                      <path d={siRss.path} />
+                    </svg>
+                  </a>
                   <ThemeSwitch />
                 </nav>
               </div>
@@ -64,26 +75,13 @@ export default function Shell({ children }) {
             </main>
 
             <footer className="border-t border-line py-8 text-sm text-muted">
-              <div className="mx-auto flex max-w-3xl flex-col items-center justify-between gap-3 px-4 sm:flex-row sm:px-6">
+              <div className="mx-auto flex max-w-3xl items-baseline justify-between gap-3 px-4 text-xs leading-relaxed sm:px-6">
                 <p className="m-0">
-                  © {new Date().getFullYear()} 李俊辉
+                  © {new Date().getFullYear()} 李俊辉。本站原创文章未经许可不得转载。
                 </p>
-                <div className="flex items-center gap-1">
-                  {navSocials.map((social) => (
-                    <a
-                      key={social.href}
-                      href={social.href}
-                      target="_blank"
-                      rel="me noopener noreferrer"
-                      aria-label={social.label}
-                      className="inline-flex h-8 w-8 items-center justify-center rounded-lg hover:bg-surface hover:text-fg"
-                    >
-                      <svg viewBox="0 0 24 24" aria-hidden="true" className="h-4 w-4" fill="currentColor">
-                        <path d={social.path}></path>
-                      </svg>
-                    </a>
-                  ))}
-                </div>
+                <p className="m-0 text-right sm:whitespace-nowrap">
+                  Made with Next.js + Cloudflare
+                </p>
               </div>
             </footer>
           </div>
