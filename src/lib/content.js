@@ -11,7 +11,6 @@ export const blogRoot = path.join(process.cwd(), "src/content/blog");
 const originalDates = {
   "why-i-started-blogging-again": "2026-11-10",
   "my-tools": "2026-11-16",
-  "tvm-tirx": "2026-11-18",
   "my-invest-plan": "2026-11-18",
   "4-invest-principles-from-vanguard": "2026-11-20",
   "why-we-still-learn": "2026-11-23",
