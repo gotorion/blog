@@ -1,4 +1,5 @@
 import Link from "next/link";
+import MobileContents from "./MobileContents";
 import TagLinks from "./TagLinks";
 
 export default function PostLayout({ children, frontmatter }) {
@@ -19,23 +20,7 @@ export default function PostLayout({ children, frontmatter }) {
           </div>
         )}
         {frontmatter.headings.length > 1 && (
-          <details className="group mt-6 rounded-xl border border-line bg-surface px-4 py-2.5 text-sm md:hidden">
-            <summary className="cursor-pointer list-none font-medium">
-              <span className="flex items-center justify-between gap-4">
-                目录
-                <span className="text-muted motion-safe:transition-transform group-open:rotate-180" aria-hidden="true">
-                  ⌄
-                </span>
-              </span>
-            </summary>
-            <ol className="mt-2 flex flex-col gap-1.5 pb-2 text-muted">
-              {frontmatter.headings.map((h) => (
-                <li key={h.slug} className={h.depth === 3 ? "pl-4" : undefined}>
-                  <a href={`#${h.slug}`}>{h.text}</a>
-                </li>
-              ))}
-            </ol>
-          </details>
+          <MobileContents headings={frontmatter.headings} />
         )}
       </header>
 

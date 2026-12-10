@@ -1,13 +1,14 @@
 import Link from "next/link";
+import TagLinks from "./TagLinks";
 
 export default function Card({ post, titleLevel: Title = "h2" }) {
   return (
-    <li>
+    <li className="border-b border-line py-3 last:border-b-0">
       <Link
         href={"/blog/" + post.id + "/"}
-        className="group block rounded-xl px-3 py-3.5 -mx-3 hover:bg-surface"
+        className="group -mx-3 block rounded-xl px-3 py-2 hover:bg-surface focus-visible:outline-2 focus-visible:outline-accent"
       >
-        <div className="flex items-baseline justify-between gap-4">
+        <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
           <Title className="font-semibold text-lg leading-snug tracking-tight text-fg group-hover:text-accent">
             {post.data.title}
           </Title>
@@ -19,9 +20,14 @@ export default function Card({ post, titleLevel: Title = "h2" }) {
           </time>
         </div>
         {post.data.summary && (
-          <p className="mt-1 text-sm text-muted">{post.data.summary}</p>
+          <p className="mt-2 text-sm leading-relaxed text-muted">{post.data.summary}</p>
         )}
       </Link>
+      {post.tags?.length > 0 && (
+        <div className="mt-1">
+          <TagLinks tags={post.tags.map((tag) => [tag])} />
+        </div>
+      )}
     </li>
   );
 }
