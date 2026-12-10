@@ -39,10 +39,28 @@ export function getPosts() {
       if (!fs.existsSync(file)) return [];
       const { data, content } = matter(fs.readFileSync(file, "utf8"));
       return data.title?.trim()
-        ? [{ id, data, content, day: publicationDay(id, file) }]
+        ? [{
+            id,
+            data,
+            content,
+            day: publicationDay(id, file),
+            tags: Array.isArray(data.tags)
+              ? [...new Set(data.tags.filter((tag) => typeof tag === "string")
+                  .map((tag) => tag.trim().normalize("NFC"))
+                  .filter((tag) => tag && tag !== "." && tag !== ".." && !/[/%\\]/.test(tag)))]
+              : [],
+          }]
         : [];
     })
     .sort((a, b) => b.day.localeCompare(a.day) || a.id.localeCompare(b.id));
+}
+
+export function getTags(posts) {
+  const counts = new Map();
+  for (const { tags } of posts) {
+    for (const tag of tags) counts.set(tag, (counts.get(tag) ?? 0) + 1);
+  }
+  return [...counts].sort(([a], [b]) => a.localeCompare(b, "zh-CN"));
 }
 
 export function getAbout() {

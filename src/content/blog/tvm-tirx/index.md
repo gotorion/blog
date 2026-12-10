@@ -1,5 +1,6 @@
 ---
 title: "Tvm-tirx适配"
+tags: ["编译器", "TVM"]
 ---
 ## 了解 tvm-tirx
 

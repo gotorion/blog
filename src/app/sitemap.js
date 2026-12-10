@@ -1,10 +1,13 @@
-import { getPosts } from "../lib/content";
-import { site } from "../lib/site";
+import { getPosts, getTags } from "../lib/content";
+import { site, tagUrl } from "../lib/site";
 
 export const dynamic = "force-static";
 
 export default function sitemap() {
-  return ["/", "/about/", "/blog/", ...getPosts().map((p) => "/blog/" + p.id + "/")].map(
-    (route) => ({ url: site + route }),
-  );
+  const posts = getPosts();
+  return [
+    "/", "/about/", "/blog/",
+    ...posts.map((post) => "/blog/" + post.id + "/"),
+    ...getTags(posts).map(([tag]) => tagUrl(tag)),
+  ].map((route) => ({ url: site + route }));
 }

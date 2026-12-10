@@ -8,6 +8,7 @@ export default async function Post({ post }) {
     id,
     day,
     content,
+    tags,
     data: { title },
   } = post;
   const { html, headings } = await renderMarkdown(content, path.join(blogRoot, id));
@@ -15,7 +16,7 @@ export default async function Post({ post }) {
   return (
     <>
       <ReadingProgress />
-      <PostLayout frontmatter={{ title, day, headings, html }} />
+      <PostLayout frontmatter={{ title, day, headings, html, tags }} />
     </>
   );
 }

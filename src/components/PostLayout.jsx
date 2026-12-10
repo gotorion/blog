@@ -1,4 +1,5 @@
 import Link from "next/link";
+import TagLinks from "./TagLinks";
 
 export default function PostLayout({ children, frontmatter }) {
   return (
@@ -12,6 +13,11 @@ export default function PostLayout({ children, frontmatter }) {
         <h1 className="text-3xl leading-tight tracking-tight sm:text-4xl">
           {frontmatter.title}
         </h1>
+        {frontmatter.tags.length > 0 && (
+          <div className="mt-4">
+            <TagLinks tags={frontmatter.tags.map((tag) => [tag])} />
+          </div>
+        )}
         {frontmatter.headings.length > 1 && (
           <details className="group mt-6 rounded-xl border border-line bg-surface px-4 py-2.5 text-sm md:hidden">
             <summary className="cursor-pointer list-none font-medium">

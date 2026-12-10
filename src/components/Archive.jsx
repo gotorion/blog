@@ -1,11 +1,9 @@
 import Card from "./Card";
-import { getPosts } from "../lib/content";
 
-export default function Archive({ limit }) {
-  const posts = getPosts();
+export default function Archive({ posts }) {
   return (
     <ul className="flex flex-col">
-      {posts.slice(0, limit ?? posts.length).map((post) => (
+      {posts.map((post) => (
         <Card key={post.id} post={post} />
       ))}
     </ul>
