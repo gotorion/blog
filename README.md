@@ -11,15 +11,19 @@
 
 ## 写文章
 
-在 `src/content/blog/<slug>/index.md` 中填写标题和正文。文件夹名称对应文章 URL，没有标题的文章不会发布。图片放在同一目录，用相对路径引用。
+在 `src/content/blog/<slug>/index.md` 中填写标题、发布日期和正文。发布日期 `date` 使用带引号的 `YYYY-MM-DD` 格式，文章列表和 RSS 按发布日期从新到旧排列。文件夹名称对应文章 URL，没有标题的文章不会发布。图片放在同一目录，用相对路径引用。
 
 ```markdown
 ---
 title: 我的第一篇文章
+date: "2026-12-11"
+tags: ["阅读", "随笔"]
 ---
 
 正文从这里开始。
 ```
+
+`tags` 可选。保存文章后，刷新本地博客列表即可打开新标签；生产构建会为每个标签生成归档页。
 
 路由在 `src/app/`，组件在 `src/components/`，关于页正文在 `src/content/pages/about.md`，主题变量与排版在 `src/styles/global.css`。
 

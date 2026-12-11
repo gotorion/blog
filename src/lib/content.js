@@ -2,31 +2,20 @@ import { createHash } from "node:crypto";
 import sharp from "sharp";
 import fs from "node:fs";
 import path from "node:path";
-import { execFileSync } from "node:child_process";
 import matter from "gray-matter";
 import { Marked } from "marked";
 import GithubSlugger from "github-slugger";
 
 export const blogRoot = path.join(process.cwd(), "src/content/blog");
-const originalDates = {
-  "why-i-started-blogging-again": "2026-11-10",
-  "my-tools": "2026-11-16",
-  "my-invest-plan": "2026-11-18",
-  "4-invest-principles-from-vanguard": "2026-11-20",
-  "why-we-still-learn": "2026-11-23",
-};
 
-function publicationDay(id, filePath) {
-  if (originalDates[id]) return originalDates[id];
-  const history = execFileSync(
-    "git",
-    ["log", "--follow", "--diff-filter=A", "--format=%aI", "--", filePath],
-    { encoding: "utf8" },
-  ).trim();
-  return (
-    history.split("\n").at(-1)?.slice(0, 10) ||
-    fs.statSync(filePath).mtime.toISOString().slice(0, 10)
-  );
+function publicationDay(date, filePath) {
+  if (typeof date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(date)) {
+    const timestamp = Date.parse(date);
+    if (Number.isFinite(timestamp) && new Date(timestamp).toISOString().slice(0, 10) === date) {
+      return date;
+    }
+  }
+  throw new Error(`${filePath} 的 date 必须是带引号的有效发布日期，例如 date: "2026-12-11"`);
 }
 
 export function getPosts() {
@@ -42,7 +31,7 @@ export function getPosts() {
             id,
             data,
             content,
-            day: publicationDay(id, file),
+            day: publicationDay(data.date, file),
             tags: Array.isArray(data.tags)
               ? [...new Set(data.tags.filter((tag) => typeof tag === "string")
                   .map((tag) => tag.trim().normalize("NFC"))

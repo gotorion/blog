@@ -35,7 +35,7 @@ src/
 
 - 每篇文章是独立文件夹：`src/content/blog/<slug>/index.md`。frontmatter 写 `title`，可选 `summary` 作列表摘要，或用 `tags: ["投资", "阅读"]` 添加标签，其后为 Markdown 正文。标签名用于生成 URL，避免使用斜杠、反斜杠或百分号。文件夹名用小写英文短横线（如 `why-i-started-blogging-again/`）；重命名会改变 URL 并留下旧链接失效。
 - 文章图片直接放进该文章的文件夹，正文用相对路径引用（`![说明](./figure.png)`），构建时自动压缩为 webp。不把图片放 `public/`。
-- 没有标题的文章不进入首页与构建。
+- 有标题的文章须在 frontmatter 中填写发布日期，例如 `date: "2026-12-11"`。没有标题的文章不进入首页与构建。
 - 正文用中文，标题简洁。
 
 ## 代码规范

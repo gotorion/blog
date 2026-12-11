@@ -4,8 +4,6 @@ import Archive from "../../../components/Archive";
 import { getPosts, getTags } from "../../../lib/content";
 import { pageMetadata, tagUrl } from "../../../lib/site";
 
-export const dynamicParams = false;
-
 export function generateStaticParams() {
   return getTags(getPosts()).map(([tag]) => ({ tag }));
 }
