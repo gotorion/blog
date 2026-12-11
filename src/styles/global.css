@@ -14,6 +14,8 @@
   --color-line: var(--line);
   --color-surface: var(--surface);
   --color-accent: var(--accent);
+  --color-nav-hover: var(--color-black);
+  --color-nav-hover-text: var(--color-white);
 }
 
 :root {
