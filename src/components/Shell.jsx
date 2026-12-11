@@ -33,10 +33,10 @@ export default function Shell({ children }) {
               <div className="mx-auto flex h-14 max-w-3xl items-center justify-between gap-3 px-4 sm:px-6">
                 <a
                   href="/"
-                  aria-label="李俊辉的首页"
-                  className="whitespace-nowrap font-semibold text-lg tracking-tight hover:opacity-70"
+                  aria-label="李俊辉的博客首页"
+                  className="whitespace-nowrap text-xl font-semibold tracking-tight hover:opacity-70"
                 >
-                  李俊辉
+                  李俊辉的博客
                 </a>
                 <nav className="flex min-w-0 items-center gap-1" aria-label="主导航">
                   <NavLinks />
