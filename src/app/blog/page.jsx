@@ -41,7 +41,7 @@ export default function Blog() {
               <h2 className="mb-1 border-b border-line pb-2 text-sm font-medium text-muted">
                 <time dateTime={month}>{label}</time>
               </h2>
-              <Archive posts={entries} titleLevel="h3" />
+              <Archive posts={entries} titleLevel="h3" compact />
             </section>
           ))}
         </div>

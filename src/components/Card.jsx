@@ -1,7 +1,7 @@
 import Link from "next/link";
 import TagLinks from "./TagLinks";
 
-export default function Card({ post, titleLevel: Title = "h2" }) {
+export default function Card({ post, titleLevel: Title = "h2", compact = false }) {
   return (
     <li className="border-b border-line py-3 last:border-b-0">
       <Link
@@ -19,11 +19,11 @@ export default function Card({ post, titleLevel: Title = "h2" }) {
             {post.day}
           </time>
         </div>
-        {post.data.summary && (
+        {!compact && post.data.summary && (
           <p className="mt-2 text-sm leading-relaxed text-muted">{post.data.summary}</p>
         )}
       </Link>
-      {post.tags?.length > 0 && (
+      {!compact && post.tags?.length > 0 && (
         <div className="mt-1">
           <TagLinks tags={post.tags.map((tag) => [tag])} />
         </div>
