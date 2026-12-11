@@ -50,7 +50,7 @@ export default function Shell({ children }) {
                         rel="me noopener noreferrer"
                         aria-label={social.label}
                         title={social.label}
-                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-muted hover:bg-nav-hover hover:text-nav-hover-text"
+                        className="inline-flex h-8 w-8 items-center justify-center text-muted hover:bg-nav-hover hover:text-nav-hover-text"
                       >
                         <svg viewBox="0 0 24 24" aria-hidden="true" className="h-4 w-4" fill="currentColor">
                           <path d={social.path}></path>
@@ -62,7 +62,7 @@ export default function Shell({ children }) {
                     href={rssPath}
                     aria-label="RSS 订阅"
                     title="RSS 订阅"
-                    className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-muted hover:bg-nav-hover hover:text-nav-hover-text focus-visible:outline-2 focus-visible:outline-accent"
+                    className="inline-flex h-8 w-8 shrink-0 items-center justify-center text-muted hover:bg-nav-hover hover:text-nav-hover-text focus-visible:outline-2 focus-visible:outline-accent"
                   >
                     <svg viewBox="0 0 24 24" aria-hidden="true" className="h-4 w-4" fill="currentColor">
                       <path d={siRss.path} />

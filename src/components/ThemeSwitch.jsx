@@ -18,7 +18,7 @@ export default function ThemeSwitch() {
       aria-label={label}
       title={label}
       onClick={() => setTheme(isDark ? "light" : "dark")}
-      className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-muted motion-safe:transition-colors hover:bg-nav-hover hover:text-nav-hover-text"
+      className="inline-flex h-8 w-8 shrink-0 items-center justify-center text-muted motion-safe:transition-colors hover:bg-nav-hover hover:text-nav-hover-text"
     >
       <svg
         viewBox="0 0 24 24"
