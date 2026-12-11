@@ -15,7 +15,7 @@ export default function Blog() {
 
   return (
     <section>
-      <h1 className="mb-6 text-3xl tracking-tight sm:text-4xl">博客</h1>
+      <h1 className="sr-only">博客</h1>
       <TagLinks tags={getTags(posts)} />
       <div className="mt-6 grid gap-8 md:grid-cols-[minmax(0,1fr)_10rem]">
         {archives.length > 0 && (
