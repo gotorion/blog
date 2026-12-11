@@ -23,6 +23,9 @@ const navSocials = [
 export default function Shell({ children }) {
   return (
     <html lang="zh-CN" suppressHydrationWarning>
+      <head>
+        <link rel="stylesheet" href="/fonts/chill-huo-song/font.css" />
+      </head>
       <body className="bg-bg text-fg">
         <ThemeProvider>
           <div className="flex min-h-screen flex-col">

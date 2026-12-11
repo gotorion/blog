@@ -11,7 +11,7 @@ export default function TagLinks({ tags }) {
         <li key={tag}>
           <Link href={tagUrl(tag)} className="inline-flex min-h-8 items-center rounded-full text-muted hover:text-accent focus-visible:outline-2 focus-visible:outline-accent">
             <Badge>
-              {tag}{count !== undefined && <span className="font-mono">({count})</span>}
+              {tag}{count !== undefined && <span>({count})</span>}
             </Badge>
           </Link>
         </li>

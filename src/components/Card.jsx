@@ -14,7 +14,7 @@ export default function Card({ post, titleLevel: Title = "h2" }) {
           </Title>
           <time
             dateTime={post.day}
-            className="shrink-0 font-mono text-[11px] tracking-wide text-muted"
+            className="shrink-0 text-[11px] tracking-wide text-muted"
           >
             {post.day}
           </time>

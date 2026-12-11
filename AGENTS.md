@@ -62,7 +62,7 @@ src/
 ## 禁止
 
 - 不提交 `dist/`、`.next/`、`.wrangler/`、`.taste-skill/`、`node_modules/`。
-- 使用系统字体，中文正文、界面和代码的字体栈在 `global.css` 的 `@theme` 里。
+- 正文与界面使用寒蝉活宋体，系统宋体作回退，代码使用系统等宽字体。默认字体栈在 `global.css` 的 `@theme` 中配置。[ZeoSeven Fonts 的网页字体分片](https://fonts.zeoseven.com/items/875/) 与许可证随站点托管于 `public/fonts/chill-huo-song/`。
 - 不把生成产物当作源码编辑。
 
 ## 部署

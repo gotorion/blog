@@ -6,7 +6,7 @@ export default function PostLayout({ children, frontmatter }) {
   return (
     <article>
       <header className="mb-9">
-        <p className="mb-4 font-mono text-[11px] tracking-widest text-muted uppercase">
+        <p className="mb-4 text-[11px] tracking-widest text-muted uppercase">
           <time dateTime={frontmatter.day}>{frontmatter.day}</time>
           <span className="mx-2" aria-hidden="true">·</span>
           李俊辉

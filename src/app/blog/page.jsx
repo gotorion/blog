@@ -27,7 +27,7 @@ export default function Blog() {
                   <li key={month}>
                     <a href={`#month-${month}`} className="flex justify-between gap-2 text-sm text-muted hover:text-accent">
                       <time dateTime={month}>{label}</time>
-                      <span className="font-mono">{entries.length}</span>
+                      <span>{entries.length}</span>
                     </a>
                   </li>
                 ))}

@@ -3,6 +3,10 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+@theme {
+  --default-font-family: "ChillHuoSong_F", "Songti SC", SimSun, serif;
+}
+
 @theme inline {
   --color-bg: var(--bg);
   --color-fg: var(--fg);
