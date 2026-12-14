@@ -7,17 +7,11 @@ import { rssPath } from "../lib/site";
 const socialLinks = {
   github: "https://github.com/gotorion",
   x: "https://x.com/sigmoid1969",
-  linkedin: "https://www.linkedin.com/in/li-junhui-944178280/",
 };
 
 const navSocials = [
   { label: "GitHub", href: socialLinks.github, path: siGithub.path },
   { label: "X", href: socialLinks.x, path: siX.path },
-  {
-    label: "LinkedIn",
-    href: socialLinks.linkedin,
-    path: "M5.4 7.8H2.2V21h3.2V7.8ZM3.8 2.4a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8ZM21.8 13.7c0-3.9-2-5.8-4.8-5.8a4.2 4.2 0 0 0-3.8 2.1V7.8H10V21h3.2v-6.5c0-1.7.3-3.4 2.5-3.4 2.1 0 2.1 2 2.1 3.5V21h3.2l.8-7.3Z",
-  },
 ];
 
 export default function Shell({ children }) {
