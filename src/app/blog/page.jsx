@@ -35,14 +35,11 @@ export default function Blog() {
             </nav>
           </aside>
         )}
-        <div className="space-y-6 md:col-start-1 md:row-start-1">
-          {archives.map(({ month, label, entries }) => (
-            <section key={month} id={`month-${month}`} className="scroll-mt-20">
-              <h2 className="mb-1 border-b border-line pb-2 text-sm font-medium text-muted">
-                <time dateTime={month}>{label}</time>
-              </h2>
-              <Archive posts={entries} titleLevel="h3" compact />
-            </section>
+        <div className="divide-y divide-line md:col-start-1 md:row-start-1">
+          {archives.map(({ month, entries }) => (
+            <div key={month} id={`month-${month}`} className="scroll-mt-20">
+              <Archive posts={entries} compact />
+            </div>
           ))}
         </div>
       </div>
