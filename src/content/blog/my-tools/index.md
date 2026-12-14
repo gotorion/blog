@@ -1,8 +1,10 @@
 ---
 title: "我的常用工具"
 date: "2026-11-16"
-tags: ["效率工具"]
+tags: ["工具"]
 ---
+
+原则是：如无必要，勿增实体。
 
 ## 硬件设备
 
@@ -15,24 +17,27 @@ tags: ["效率工具"]
 
 ## 操作系统
 
-使用 Windows 11，之前也使用过 Linux 和 macOS，但是这两个系统使用起来都没有 Windows 流畅。
+使用 Windows 11，最通用。
 
 ## 浏览器及插件
 
-- 使用 Brave 浏览器，除了广告拦截外，一个原因是使用过程中可以获取 BAT 奖励。虽然奖励不多，但是我是一个对金钱敏感的人，再少的钱也不想白白浪费。
+- 使用Edge，无需安装其他软件；
 - 使用的插件有：
   - uBlock Origin：广告拦截；
-  - Bitwarden：密码管理；
-  - Phantom: 加密货币；
   - ZeroOmega：浏览器分流；
 
 ## Agents & 开发
 
 - Agents: Claude Code，偶尔使用 Codex 和 Deepseek Harness。顺便一提，我使用 CC-Switch 配置不同的代理转发。
-- IDE: 依然使用 VSCode， 不过只用来看 diff；
+- diff: ~~使用 VSCode~~, 现在我使用[Winc](https://winc.si/zh-cn/)，一个基于Rust的轻量工具;
+
+## 笔记 & 阅读
+
+- 使用 Logseq，搭配寒蝉活宋字体，可以和微信读书保持一致的阅读体验；
+- 使用微信读书，购买会员省心；
 
 ## 系统工具
 
-- 代理软件：FlClash是我非常喜欢的软件，在多端平台上使用体验比较一致；
-- 输入法：我使用搜狗输入法；
+- 代理：FlClash是我非常喜欢的软件，在多端平台上使用体验比较一致；
 - 终端：使用 Windows Terminal；
+- 浏览器： 使用 Edge，开箱自带；
