@@ -1,7 +1,7 @@
-import { getHome, renderMarkdown } from "../lib/content";
+import { getPage, renderMarkdown } from "../lib/content";
 import { pageMetadata } from "../lib/site";
 
-const entry = getHome();
+const entry = getPage("home");
 
 export const metadata = pageMetadata(
   "/",

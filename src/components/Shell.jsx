@@ -72,13 +72,14 @@ export default function Shell({ children }) {
             </main>
 
             <footer className="border-t border-line py-8 text-sm text-muted">
-              <div className="mx-auto flex max-w-3xl items-baseline justify-between gap-3 px-4 text-xs leading-relaxed sm:px-6">
+              <div className="mx-auto flex max-w-3xl flex-wrap items-baseline justify-between gap-x-3 gap-y-1 px-4 text-xs leading-relaxed sm:px-6">
                 <p className="m-0">
                   © {new Date().getFullYear()} 李俊辉。本站原创文章未经许可不得转载。
                 </p>
-                <p className="m-0 text-right sm:whitespace-nowrap">
-                  Made with Next.js + Cloudflare
-                </p>
+                <div className="flex flex-wrap gap-x-3 gap-y-1">
+                  <a href="/privacy/" className="hover:text-accent">隐私政策</a>
+                  <span>Made with Next.js + Cloudflare</span>
+                </div>
               </div>
             </footer>
           </div>
