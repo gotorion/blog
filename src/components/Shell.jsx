@@ -1,4 +1,5 @@
 import NavLinks from "./NavLinks";
+import PostSearch from "./PostSearch";
 import ThemeSwitch from "./ThemeSwitch";
 import ThemeProvider from "./ThemeProvider";
 import { siGithub, siRss, siX } from "simple-icons";
@@ -24,16 +25,17 @@ export default function Shell({ children }) {
         <ThemeProvider>
           <div className="flex min-h-screen flex-col">
             <header className="sticky top-0 z-40 border-b border-line bg-bg">
-              <div className="mx-auto flex h-14 max-w-3xl items-center justify-between gap-3 px-4 sm:px-6">
+              <div className="mx-auto flex h-14 max-w-3xl items-center justify-between gap-1 px-3 sm:gap-3 sm:px-6">
                 <a
                   href="/"
                   aria-label="李俊辉的博客首页"
-                  className="whitespace-nowrap text-xl font-semibold tracking-tight hover:opacity-70"
+                  className="whitespace-nowrap text-base font-semibold tracking-tight hover:opacity-70 min-[360px]:text-xl"
                 >
                   李俊辉的博客
                 </a>
-                <nav className="flex min-w-0 items-center gap-1" aria-label="主导航">
+                <nav className="flex min-w-0 items-center sm:gap-1" aria-label="主导航">
                   <NavLinks />
+                  <PostSearch />
                   <span className="mx-2 hidden h-4 w-px bg-line sm:block" aria-hidden="true"></span>
                   <div className="hidden items-center gap-1 sm:flex" role="group" aria-label="社交媒体">
                     {navSocials.map((social) => (
