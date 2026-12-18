@@ -10,12 +10,14 @@ export const metadata = pageMetadata(
 );
 
 export default async function Home() {
+  const { html } = await renderMarkdown(entry.content);
+
   return (
-    <article>
+    <section id="about" className="scroll-mt-10">
       <div
         className="prose max-w-none dark:prose-invert prose-headings:scroll-mt-20"
-        dangerouslySetInnerHTML={{ __html: (await renderMarkdown(entry.content)).html }}
+        dangerouslySetInnerHTML={{ __html: html }}
       />
-    </article>
+    </section>
   );
 }
