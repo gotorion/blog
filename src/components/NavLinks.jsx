@@ -8,6 +8,7 @@ const item =
 const links = [
   ["/", "首页"],
   ["/updates/", "近况"],
+  ["/projects/", "项目"],
   ["/blog/", "博客"],
 ];
 
