@@ -1,3 +1,4 @@
+import { siRss } from "simple-icons";
 import NavLinks from "./NavLinks";
 import PostSearch from "./PostSearch";
 import ThemeSwitch from "./ThemeSwitch";
@@ -5,10 +6,12 @@ import ThemeProvider from "./ThemeProvider";
 import { rssPath } from "../lib/site";
 
 const socials = [
-  { label: "GitHub", href: "https://github.com/gotorion", external: true },
-  { label: "X", href: "https://x.com/sigmoid1969", external: true },
-  { label: "写信", href: "mailto:lijunhui.yolo@gmail.com" },
+  { label: "GitHub", href: "https://github.com/gotorion" },
+  { label: "X", href: "https://x.com/sigmoid1969" },
 ];
+
+const iconLink =
+  "inline-flex size-8 shrink-0 items-center justify-center text-muted hover:bg-nav-hover hover:text-nav-hover-text focus-visible:outline-2 focus-visible:outline-accent";
 
 export default function Shell({ children }) {
   return (
@@ -37,31 +40,19 @@ export default function Shell({ children }) {
                 <aside className="lg:sticky lg:top-10 lg:self-start">
                   <div className="border border-line bg-surface/50 px-4 py-3 sm:px-5 sm:py-5">
                     <NavLinks />
-                    <div className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 border-t border-line pt-3 lg:mt-4 lg:flex-col lg:items-end lg:gap-2 lg:pt-4">
-                      <ul className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-sm lg:flex-col lg:items-end lg:gap-2">
-                        <li>
-                          <a href={rssPath} className="text-accent underline-offset-4 hover:text-fg hover:underline">
-                            RSS
-                          </a>
-                        </li>
-                        {socials.map((social) => (
-                          <li key={social.href}>
-                            <a
-                              href={social.href}
-                              {...(social.external
-                                ? { target: "_blank", rel: "me noopener noreferrer" }
-                                : {})}
-                              className="text-accent underline-offset-4 hover:text-fg hover:underline"
-                            >
-                              {social.label}
-                            </a>
-                          </li>
-                        ))}
-                      </ul>
-                      <div className="flex items-center gap-1 lg:w-full lg:justify-end lg:border-t lg:border-line lg:pt-2">
-                        <PostSearch />
-                        <ThemeSwitch />
-                      </div>
+                    <div className="mt-3 flex items-center justify-center gap-1 border-t border-line pt-3 lg:mt-4 lg:justify-end lg:pt-3">
+                      <PostSearch />
+                      <a
+                        href={rssPath}
+                        aria-label="RSS 订阅"
+                        title="RSS 订阅"
+                        className={iconLink}
+                      >
+                        <svg viewBox="0 0 24 24" aria-hidden="true" className="size-[18px]" fill="currentColor">
+                          <path d={siRss.path} />
+                        </svg>
+                      </a>
+                      <ThemeSwitch />
                     </div>
                   </div>
                 </aside>
@@ -76,10 +67,20 @@ export default function Shell({ children }) {
                   © {new Date().getFullYear()} 李俊辉。本站原创文章未经许可不得转载。
                 </p>
                 <div className="flex flex-wrap gap-x-3 gap-y-1">
+                  {socials.map((social) => (
+                    <a
+                      key={social.href}
+                      href={social.href}
+                      target="_blank"
+                      rel="me noopener noreferrer"
+                      className="hover:text-accent"
+                    >
+                      {social.label}
+                    </a>
+                  ))}
                   <a href="/privacy/" className="hover:text-accent">
                     隐私政策
                   </a>
-                  <span>Made with Next.js + Cloudflare</span>
                 </div>
               </div>
             </footer>

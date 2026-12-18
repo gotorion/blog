@@ -15,7 +15,7 @@ export default async function Home() {
   return (
     <section id="about" className="scroll-mt-10">
       <div
-        className="prose max-w-none dark:prose-invert prose-headings:scroll-mt-20"
+        className="prose max-w-none dark:prose-invert prose-headings:scroll-mt-20 prose-a:font-normal prose-a:text-accent prose-a:underline prose-a:underline-offset-4 prose-a:hover:text-fg"
         dangerouslySetInnerHTML={{ __html: html }}
       />
     </section>
