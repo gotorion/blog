@@ -24,6 +24,7 @@ src/
   app/global-not-found   全站 404
   app/sitemap.js         全站路由的 sitemap
   content/blog/<slug>/index.md      文章；文件夹名即 URL slug，图片放同目录
+  content/updates/*.md              近况更新；date 可用 frontmatter 或文件名 YYYY-MM-DD，title 可选
   content/pages/home.md             首页正文
   components/            Shell（外壳、顶栏、页脚）、NavLinks、PostLayout + Post（文章页）、ReadingProgress、Card + Archive（列表）、ThemeProvider + ThemeSwitch（深浅色）
   lib/content.js         Markdown 读取、frontmatter 解析、图片压缩、标题锚点

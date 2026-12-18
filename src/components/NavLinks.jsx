@@ -7,6 +7,7 @@ const item =
 
 const links = [
   ["/", "首页"],
+  ["/updates/", "近况"],
   ["/blog/", "博客"],
 ];
 
@@ -17,7 +18,7 @@ export default function NavLinks() {
       <ul className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 sm:gap-x-6 lg:flex-col lg:items-end lg:gap-2.5">
         {links.map(([url, label]) => {
           const active =
-            path === url || (url === "/blog/" && path.startsWith(url));
+            path === url || (url !== "/" && path.startsWith(url));
           return (
             <li key={url}>
               <a

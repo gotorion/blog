@@ -7,6 +7,7 @@ import { Marked } from "marked";
 import GithubSlugger from "github-slugger";
 
 export const blogRoot = path.join(process.cwd(), "src/content/blog");
+export const updatesRoot = path.join(process.cwd(), "src/content/updates");
 
 function publicationDay(date, filePath) {
   if (typeof date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(date)) {
@@ -49,6 +50,34 @@ export function getTags(posts) {
     for (const tag of tags) counts.set(tag, (counts.get(tag) ?? 0) + 1);
   }
   return [...counts].sort(([a], [b]) => a.localeCompare(b, "zh-CN"));
+}
+
+export function getUpdates() {
+  if (!fs.existsSync(updatesRoot)) return [];
+  return fs
+    .readdirSync(updatesRoot, { withFileTypes: true })
+    .filter(
+      (entry) =>
+        entry.isFile() &&
+        entry.name.endsWith(".md") &&
+        entry.name.toLowerCase() !== "readme.md",
+    )
+    .map(({ name }) => {
+      const id = name.replace(/\.md$/, "");
+      const file = path.join(updatesRoot, name);
+      const { data, content } = matter(fs.readFileSync(file, "utf8"));
+      const date = data.date ?? name.match(/^\d{4}-\d{2}-\d{2}/)?.[0];
+      return {
+        id,
+        data: {
+          ...data,
+          title: typeof data.title === "string" ? data.title.trim() : "",
+        },
+        content,
+        day: publicationDay(date, file),
+      };
+    })
+    .sort((a, b) => b.day.localeCompare(a.day) || a.id.localeCompare(b.id));
 }
 
 export function getPage(name) {
